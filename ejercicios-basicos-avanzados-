@@ -1,0 +1,45 @@
+/**
+ * Ejercicios avanzados.
+ * Ejecutar con: node ejercicios-basicos-avanzados-.js
+ */
+"use strict";
+
+/** 7. Búsqueda binaria en un array ordenado. Devuelve el índice o -1. */
+function busquedaBinaria(ordenados, objetivo) {
+  let inicio = 0;
+  let fin = ordenados.length - 1;
+
+  while (inicio <= fin) {
+    const medio = Math.floor((inicio + fin) / 2);
+    if (ordenados[medio] === objetivo) return medio;
+    if (ordenados[medio] < objetivo) inicio = medio + 1;
+    else fin = medio - 1;
+  }
+  return -1;
+}
+
+/** 8. Guarda en caché los resultados de una función de un argumento. */
+function memorizar(funcion) {
+  const cache = new Map();
+  return (argumento) => {
+    if (!cache.has(argumento)) cache.set(argumento, funcion(argumento));
+    return cache.get(argumento);
+  };
+}
+
+const fibonacci = memorizar((n) =>
+  n < 2 ? n : fibonacci(n - 1) + fibonacci(n - 2)
+);
+
+/** 9. Espera los milisegundos indicados usando una promesa. */
+const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
+
+// ---------- Pruebas ----------
+async function main() {
+  console.log("7. Posición del 7:", busquedaBinaria([1, 3, 5, 7, 9], 7));
+  console.log("8. Fibonacci(50):", fibonacci(50));
+  await esperar(500);
+  console.log("9. Terminado tras esperar medio segundo");
+}
+
+main();
