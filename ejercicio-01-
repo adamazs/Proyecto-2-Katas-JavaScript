@@ -1,0 +1,30 @@
+/**
+ * Ejercicio 01: básicos.
+ * Ejecutar con: node ejercicio-01.js
+ */
+"use strict";
+
+/** 1. Indica si un número entero es par. */
+const esPar = (numero) => numero % 2 === 0;
+
+/** 2. Suma todos los números de un array. */
+const sumar = (numeros) => numeros.reduce((total, n) => total + n, 0);
+
+/** 3. Devuelve el mayor de un array, o null si está vacío. */
+const mayor = (numeros) =>
+  numeros.length ? numeros.reduce((max, n) => (n > max ? n : max)) : null;
+
+/** 4. Comprueba si un texto es un palíndromo (ignora tildes y signos). */
+function esPalindromo(texto) {
+  const limpio = texto
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  return limpio === [...limpio].reverse().join("");
+}
+
+// ---------- Pruebas ----------
+console.log("1. ¿4 es par?", esPar(4));
+console.log("2. Suma:", sumar([1, 2, 3, 4]));
+console.log("3. Mayor:", mayor([8, 23, 5]));
+console.log("4. Palíndromo:", esPalindromo("Dábale arroz a la zorra el abad"));
